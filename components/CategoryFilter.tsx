@@ -44,12 +44,12 @@ export function CategoryFilter({ categories, category, onCategoryChange }: Categ
                         type="button"
                         // 클릭 시 카테고리 변경 함수 호출
                         onClick={() => onCategoryChange(cat)}
-                        // 조건부 스타일: 선택된 버튼은 검은색, 나머지는 흰색
-                        // 템플릿 리터럴(``)과 삼항 연산자 사용
-                        className={`px-3 py-1 rounded-full border text-sm transition ${
+                        // 조건부 스타일: 선택된 버튼은 밝은 회색, 나머지는 어두운 회색
+                        // 템플릿 리터럴(`)과 삼항 연산자 사용
+                        className={`px-3 py-1 rounded-full border text-sm ${
                             isActive
-                                ? 'bg-gray-900 text-white border-gray-900' // 선택됨
-                                : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-100' // 선택 안됨
+                                ? 'bg-sky-500 dark:bg-gray-600 text-white dark:text-gray-100 border-sky-500 dark:border-gray-600' // 선택됨
+                                : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700' // 선택 안됨
                         }`}>
                         {/* 카테고리 레이블 표시 */}
                         {getCategoryLabel(cat)}

@@ -1,17 +1,10 @@
 /**
- * 홈 페이지 클라이언트 컴포넌트
+ * 포스트 목록 페이지 클라이언트 컴포넌트
  *
  * 사용자 인터랙션을 처리하는 클라이언트 컴포넌트입니다.
  * 검색, 필터링, 정렬 등의 기능을 제공합니다.
- *
- * 클라이언트 컴포넌트란?
- * - 브라우저에서 실행되는 컴포넌트
- * - useState, useEffect 등 React Hook 사용 가능
- * - 사용자 이벤트 처리 가능 (클릭, 입력 등)
- * - 'use client' 지시어 필수
  */
 
-// 'use client': 이 파일이 클라이언트 컴포넌트임을 표시
 'use client';
 
 import type { PostMeta } from '@/types/post';
@@ -22,16 +15,16 @@ import { CategoryFilter } from '@/components/CategoryFilter';
 import { PostList } from '@/components/PostList';
 
 // Props 타입 정의
-type HomePageProps = {
+type PostsPageProps = {
     posts: PostMeta[]; // 서버 컴포넌트에서 전달받은 포스트 데이터
 };
 
 /**
- * 홈 페이지 UI 렌더링 및 인터랙션 처리
+ * 포스트 목록 페이지 UI 렌더링 및 인터랙션 처리
  *
  * @param posts - 서버에서 읽어온 전체 포스트 목록
  */
-export default function HomePageClient({ posts }: HomePageProps) {
+export default function PostsClient({ posts }: PostsPageProps) {
     // usePostFilter 훅으로 필터링/검색/정렬 로직 처리
     // 구조 분해 할당: 객체에서 필요한 값들을 꺼내옴
     const {
@@ -70,7 +63,9 @@ export default function HomePageClient({ posts }: HomePageProps) {
 
             {/* 포스트 목록 */}
             <section>
-                <h2 className="text-lg font-semibold text-gray-900 mb-3">포스트 목록</h2>
+                <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">
+                    포스트 목록
+                </h2>
                 {/* 필터링/정렬된 포스트를 그리드로 표시 */}
                 <PostList posts={filteredPosts} />
             </section>

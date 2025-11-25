@@ -34,10 +34,10 @@ export function SearchToolbar({
         <section className="flex items-center justify-between mb-4 gap-3 flex-wrap">
             {/* 정렬 드롭다운 */}
             <div className="flex items-center gap-2 text-sm">
-                <span className="text-gray-600">정렬</span>
+                <span className="text-gray-700 dark:text-gray-300">정렬</span>
                 {/* <select>: HTML 드롭다운 */}
                 <select
-                    className="border border-gray-300 bg-white rounded-md px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                    className="border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 rounded-md px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400 dark:focus:ring-gray-500"
                     value={sortOrder}
                     // onChange: 값이 변경될 때마다 호출
                     // e.target.value: 선택된 <option>의 value
@@ -52,7 +52,7 @@ export function SearchToolbar({
             <input
                 type="search" // HTML5 검색 입력 타입 (x 버튼 자동 제공)
                 placeholder="제목, 태그 검색..."
-                className="border border-gray-300 bg-white px-3 py-1 rounded-lg text-sm w-48 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                className="border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-400 px-3 py-1 rounded-lg text-sm w-48 focus:outline-none focus:ring-2 focus:ring-sky-400 dark:focus:ring-gray-500"
                 value={search}
                 // 입력값이 변경될 때마다 상태 업데이트
                 onChange={e => onSearchChange(e.target.value)}

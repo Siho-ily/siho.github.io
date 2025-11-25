@@ -46,7 +46,7 @@ export async function generateStaticParams() {
 
     // 각 ID를 { id: "..." } 형태의 객체로 변환
     // Next.js가 이 형태를 기대함
-    return ids.map(id => ({ id }));
+    return ids.map((id: string) => ({ id }));
 }
 
 /**
@@ -94,12 +94,12 @@ export default async function PostPage({ params }: PostPageProps) {
             </article>
 
             {/* 하단 네비게이션 */}
-            <footer className="mt-12 pt-8 border-t border-gray-200">
+            <footer className="mt-12 pt-8 border-t border-gray-300 dark:border-gray-700">
                 {/* Link: Next.js의 클라이언트 사이드 라우팅 */}
                 {/* 페이지 새로고침 없이 빠르게 이동 */}
                 <Link
                     href="/"
-                    className="inline-flex items-center text-sm text-indigo-600 hover:text-indigo-800 transition">
+                    className="inline-flex items-center text-sm text-sky-600 dark:text-gray-300 hover:text-sky-700 dark:hover:text-gray-100">
                     ← 목록으로 돌아가기
                 </Link>
             </footer>

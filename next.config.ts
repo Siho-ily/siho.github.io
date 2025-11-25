@@ -1,7 +1,9 @@
 import type { NextConfig } from 'next';
+import withMDX from '@next/mdx';
 
 const nextConfig: NextConfig = {
-    reactStrictMode: true
+    reactStrictMode: true,
+    pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx']
 };
 
-export default nextConfig;
+export default withMDX()(nextConfig);

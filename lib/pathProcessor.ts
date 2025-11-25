@@ -128,3 +128,34 @@ export function formatYearMonth(year: number, month: number): string {
     // 9 → "09", 11 → "11"
     return `${year}-${String(month).padStart(2, '0')}`;
 }
+
+/**
+ * 포스트 날짜를 보기 좋은 형식으로 변환
+ *
+ * Front Matter의 date 필드가 있으면 그대로 사용하고,
+ * 없으면 year-month로 fallback합니다.
+ *
+ * @param post - 포스트 메타데이터 (date, year, month 포함)
+ * @returns 포맷된 날짜 문자열
+ *
+ * @example
+ * // date 필드가 있는 경우
+ * formatPostDate({date: "2025-01-15", year: 2025, month: 1, ...})
+ * → "2025-01-15"
+ *
+ * formatPostDate({date: "2025-01-15 14:30:00", year: 2025, month: 1, ...})
+ * → "2025-01-15 14:30:00"
+ *
+ * // date 필드가 없는 경우 (fallback)
+ * formatPostDate({year: 2025, month: 1, ...})
+ * → "2025-01"
+ */
+export function formatPostDate(post: { date?: string; year: number; month: number }): string {
+    // date 필드가 있으면 그대로 사용
+    if (post.date) {
+        return post.date;
+    }
+
+    // 없으면 year-month 형식으로 fallback
+    return formatYearMonth(post.year, post.month);
+}

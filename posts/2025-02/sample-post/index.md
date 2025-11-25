@@ -1,6 +1,7 @@
 ---
 title: 샘플 포스트 제목
 category: dev
+date: 2025-02-14 10:30:00
 summary: Next.js 블로그 메인 화면 테스트용 샘플 포스트입니다.
 tags: [sample, test, nextjs]
 thumbnailUrl: null

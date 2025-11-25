@@ -30,6 +30,7 @@ summary: 포스트 요약 (2줄 이내)
 tags: [tag1, tag2, tag3]
 thumbnailUrl: ./thumbnail.jpg
 ---
+```
 
 # 본문 내용
 
