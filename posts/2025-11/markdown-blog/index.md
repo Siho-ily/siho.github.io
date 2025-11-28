@@ -1,9 +1,9 @@
 ---
 title: 마크다운 블로그
-category: project
+category: dev
 date: 2025-11-20
 summary: 마크다운 블로그 제작 프로젝트
-tags: [project, markdown]
+tags: [project, markdown, dev]
 thumbnailUrl: null
 ---
 

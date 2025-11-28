@@ -15,7 +15,7 @@ type RecentPostCardProps = {
 export function RecentPostCard({ post }: RecentPostCardProps) {
     return (
         <Link
-            href={`/posts/${post.id}`}
+            href={`/blog/${post.id}`}
             className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 hover:shadow-md hover:border-sky-400 dark:hover:border-gray-600 block">
             <div className="flex items-start justify-between mb-3">
                 <SkillTag size="sm">{post.category}</SkillTag>

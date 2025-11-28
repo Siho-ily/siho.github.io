@@ -70,9 +70,9 @@ export function Navigation() {
 
                         {/* Posts 페이지 링크 */}
                         <Link
-                            href="/posts"
+                            href="/blog"
                             className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-sky-600 dark:hover:text-gray-100">
-                            Posts
+                            Blog
                         </Link>
 
                         {/* 테마 토글 버튼 */}
