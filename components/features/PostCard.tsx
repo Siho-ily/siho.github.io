@@ -11,7 +11,7 @@ import type { PostMeta } from '@/types/post';
 import Image from 'next/image';
 // 날짜 포맷팅 함수
 import { formatPostDate } from '@/lib/pathProcessor';
-import { SkillTag } from './SkillTag';
+import { SkillTag } from '@/components/ui';
 import Link from 'next/link';
 
 // Props 타입 정의

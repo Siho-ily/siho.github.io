@@ -9,10 +9,8 @@
 
 import type { PostMeta } from '@/types/post';
 import { usePostFilter } from '@/hooks/usePostFilter';
-import { BlogHeader } from '@/components/BlogHeader';
-import { SearchToolbar } from '@/components/SearchToolbar';
-import { CategoryFilter } from '@/components/CategoryFilter';
-import { PostList } from '@/components/PostList';
+import { BlogHeader } from '@/components/ui/BlogHeader';
+import { SearchToolbar, CategoryFilter, PostList } from '@/components/features';
 
 // Props 타입 정의
 type PostsPageProps = {

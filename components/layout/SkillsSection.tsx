@@ -4,7 +4,7 @@
  * About 섹션의 스킬 목록을 표시합니다.
  */
 
-import { SkillTag } from './SkillTag';
+import { SkillTag } from '../ui/SkillTag';
 
 export function SkillsSection() {
     return (

@@ -8,7 +8,7 @@
 import type { Post } from '@/types/post';
 // 날짜 포맷팅 함수
 import { formatPostDate } from '@/lib/pathProcessor';
-import { SkillTag } from './SkillTag';
+import { SkillTag } from '@/components/ui';
 
 // Props 타입 정의
 type PostHeaderProps = {

@@ -15,8 +15,8 @@ import { getPostById, getAllPostIds } from '@/lib/posts';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 // notFound: 404 페이지로 리다이렉트
 import { notFound } from 'next/navigation';
-import { PostHeader } from '@/components/PostHeader';
-import { PostThumbnail } from '@/components/PostThumbnail';
+import { PostHeader } from '@/components/features';
+import { PostThumbnail } from '@/components/ui';
 import { processMarkdownPaths } from '@/lib/pathProcessor';
 // Next.js의 최적화된 링크 컴포넌트
 import Link from 'next/link';

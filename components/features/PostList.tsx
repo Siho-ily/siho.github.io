@@ -6,7 +6,7 @@
  */
 
 import type { PostMeta } from '@/types/post';
-import { PostCard } from './PostCard';
+import { PostCard } from '@/components/features';
 
 // Props 타입 정의
 type PostListProps = {

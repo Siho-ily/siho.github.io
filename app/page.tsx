@@ -6,7 +6,7 @@
  */
 
 import { getAllPostsMeta } from '@/lib/posts';
-import MainPage from './pages/MainPage';
+import MainPage from './MainPage';
 
 export default function HomePage() {
     // 서버에서 모든 포스트 읽기

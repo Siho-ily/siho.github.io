@@ -6,7 +6,7 @@
 
 import type { PostMeta } from '@/types/post';
 import Link from 'next/link';
-import { SkillTag } from './SkillTag';
+import { SkillTag } from '@/components/ui';
 
 type RecentPostCardProps = {
     post: PostMeta;

@@ -7,15 +7,15 @@
 'use client';
 
 import type { PostMeta } from '@/types/post';
-import { SectionTitle } from '@/components/SectionTitle';
-import { EmptyState } from '@/components/EmptyState';
-import { ProfileSection } from '@/components/ProfileSection';
-import { ActivitySection } from '@/components/ActivitySection';
-import { SkillsSection } from '@/components/SkillsSection';
-import { LinksSection } from '@/components/LinksSection';
-import { HeroSection } from '@/components/HeroSection';
-import { RecentPostCard } from '@/components/RecentPostCard';
-import { ProjectCard } from '@/components/ProjectCard';
+import { SectionTitle, EmptyState } from '@/components/ui';
+import {
+    ProfileSection,
+    ActivitySection,
+    SkillsSection,
+    LinksSection,
+    HeroSection
+} from '@/components/layout';
+import { RecentPostCard, ProjectCard } from '@/components/features';
 
 type MainPageProps = {
     projects: PostMeta[]; // 프로젝트 카테고리 포스트들
