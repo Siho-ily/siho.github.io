@@ -23,7 +23,7 @@ type PostHeaderProps = {
 export function PostHeader({ post }: PostHeaderProps) {
     return (
         // <header>: 페이지나 섹션의 머리말 영역
-        <header className="mb-8">
+        <header className="mb-8 border-b border-gray-200 dark:border-gray-700 pb-6">
             {/* 날짜와 카테고리 */}
             <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-2">
                 <span>
