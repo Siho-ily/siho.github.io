@@ -17,7 +17,7 @@ feature/{기능명}
 hotfix/{이슈명}
   └─ 긴급 수정 브랜치
   └─ main에서 분기하여 수정 후 main과 develop에 병합
-blog/{포스트명}
+blog
   └─ 포스트 작성 전용 브랜치
   └─ main에서 분기하여 포스트 작성 후 main에 병합
 ```
