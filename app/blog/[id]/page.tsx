@@ -98,7 +98,7 @@ export default async function PostPage({ params }: PostPageProps) {
                 {/* Link: Next.js의 클라이언트 사이드 라우팅 */}
                 {/* 페이지 새로고침 없이 빠르게 이동 */}
                 <Link
-                    href="/"
+                    href="/blog"
                     className="inline-flex items-center text-sm text-sky-600 dark:text-gray-300 hover:text-sky-700 dark:hover:text-gray-100">
                     ← 목록으로 돌아가기
                 </Link>

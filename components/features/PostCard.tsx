@@ -31,7 +31,7 @@ export function PostCard({ post }: PostCardProps) {
         // className: Tailwind CSS 스타일 클래스들
         <article className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-sm hover:shadow-md p-4">
             {/* 포스트 상세 페이지로 이동하는 링크 */}
-            <Link href={`/posts/${post.id}`} className="flex gap-3">
+            <Link href={`/blog/${post.id}`} className="flex gap-3">
                 {/* 썸네일 이미지 (있을 때만 표시) */}
                 {/* &&: 왼쪽이 true일 때만 오른쪽 렌더링 */}
                 {post.thumbnailUrl && (

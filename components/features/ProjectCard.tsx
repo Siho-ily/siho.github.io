@@ -15,7 +15,7 @@ type ProjectCardProps = {
 export function ProjectCard({ project }: ProjectCardProps) {
     return (
         <Link
-            href={`/posts/${project.id}`}
+            href={`/blog/${project.id}`}
             className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 hover:shadow-md hover:border-sky-400 dark:hover:border-gray-600 block">
             <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">
                 {project.title}
