@@ -11,15 +11,17 @@
 │                  Next.js App Router                      │
 │  ┌─────────────────────────────────────────────────┐   │
 │  │  Server Component (SSG)                         │   │
-│  │  • app/page.tsx - 홈 페이지                      │   │
-│  │  • app/posts/[id]/page.tsx - 포스트 상세        │   │
+│  │  • app/page.tsx - 포트폴리오 메인 페이지         │   │
+│  │  • app/blog/page.tsx - 블로그 목록 페이지        │   │
+│  │  • app/blog/[id]/page.tsx - 포스트 상세         │   │
 │  │  • 빌드 시 정적 HTML 생성                        │   │
 │  └─────────────────────────────────────────────────┘   │
 │                          ↓                               │
 │  ┌─────────────────────────────────────────────────┐   │
 │  │  Client Component                                │   │
-│  │  • app/home-client.tsx - 클라이언트 로직         │   │
-│  │  • 검색, 필터, 정렬 등 인터랙션                  │   │
+│  │  • app/MainPage.tsx - 포트폴리오 UI              │   │
+│  │  • app/blog/PostsClient.tsx - 블로그 인터랙션    │   │
+│  │  • 검색, 필터, 정렬 등 클라이언트 로직           │   │
 │  └─────────────────────────────────────────────────┘   │
 └─────────────────────────────────────────────────────────┘
                           ↓
@@ -46,20 +48,38 @@
 
 ```
 components/
-├── BlogHeader.tsx         # 블로그 헤더 (정적)
-├── PostCard.tsx           # 포스트 카드 UI
-├── PostList.tsx           # 포스트 목록 렌더링
-├── PostHeader.tsx         # 포스트 상세 헤더
-├── PostThumbnail.tsx      # 썸네일 이미지
-├── CategoryFilter.tsx     # 카테고리 필터 UI
-└── SearchToolbar.tsx      # 검색/정렬 툴바
+├── features/              # 기능 중심 컴포넌트
+│   ├── CategoryFilter.tsx     # 카테고리 필터 UI
+│   ├── SearchToolbar.tsx      # 검색/정렬 툴바
+│   ├── PostCard.tsx           # 포스트 카드 UI
+│   ├── PostList.tsx           # 포스트 목록 렌더링
+│   ├── PostHeader.tsx         # 포스트 상세 헤더
+│   ├── RecentPostCard.tsx     # 최근 포스트 카드
+│   └── ProjectCard.tsx        # 프로젝트 카드
+│
+├── layout/                # 레이아웃 컴포넌트
+│   ├── HeroSection.tsx        # 메인 히어로 섹션
+│   ├── IntroductionSection.tsx # 소개 섹션
+│   ├── ProfileSection.tsx     # 프로필 섹션
+│   ├── SkillsSection.tsx      # 기술 섹션
+│   ├── LinksSection.tsx       # 링크 섹션
+│   ├── ActivitySection.tsx    # 활동 섹션
+│   └── Navigation.tsx         # 네비게이션
+│
+└── ui/                    # 재사용 UI 컴포넌트
+    ├── BlogHeader.tsx         # 블로그 헤더
+    ├── SectionTitle.tsx       # 섹션 제목
+    ├── SkillTag.tsx           # 기술 태그
+    ├── PostThumbnail.tsx      # 썸네일 이미지
+    └── EmptyState.tsx         # 빈 상태 UI
 ```
 
 **특징**:
 
--   순수 UI 컴포넌트
+-   features: 특정 기능과 데이터 처리
+-   layout: 페이지 구조와 섹션
+-   ui: 재사용 가능한 작은 UI 요소
 -   Props를 통해 데이터 수신
--   비즈니스 로직 없음
 
 ### 2. Business Logic Layer (비즈니스 로직 계층)
 
@@ -127,11 +147,40 @@ app/api/
 
 ## 🔄 데이터 흐름
 
-### 홈 페이지 렌더링
+### 홈 페이지 (/)
 
 ```
 1. 빌드 시점
    ├─ app/page.tsx (서버 컴포넌트)
+   │  └─ getAllPostsMeta() 호출
+   │     ├─ 'project' 카테고리 필터링 → projects
+   │     └─ 최근 포스트 4개 추출 → recentPosts
+   │
+   └─ 정적 HTML 생성 (SSG)
+
+2. 브라우저 로드
+   ├─ 정적 HTML 전송
+   │  └─ projects, recentPosts 데이터 포함
+   │
+   └─ app/MainPage.tsx 하이드레이션
+      ├─ HeroSection 렌더링
+      ├─ About 섹션 렌더링
+      │  ├─ IntroductionSection
+      │  ├─ ProfileSection
+      │  ├─ SkillsSection
+      │  ├─ LinksSection
+      │  └─ ActivitySection
+      ├─ Projects 섹션 렌더링
+      │  └─ ProjectCard 목록
+      └─ Recent Posts 섹션 렌더링
+         └─ RecentPostCard 목록
+```
+
+### 블로그 목록 페이지 (/blog)
+
+```
+1. 빌드 시점
+   ├─ app/blog/page.tsx (서버 컴포넌트)
    │  └─ getAllPostsMeta() 호출
    │     └─ 파일 시스템에서 모든 포스트 메타데이터 읽기
    │        └─ Front Matter 파싱 (gray-matter)
@@ -142,7 +191,7 @@ app/api/
    ├─ 정적 HTML 전송
    │  └─ 포스트 메타데이터 포함 (JSON)
    │
-   └─ app/home-client.tsx 하이드레이션
+   └─ app/blog/PostsClient.tsx 하이드레이션
       └─ usePostFilter 초기화
          ├─ extractCategories() - 카테고리 추출
          └─ 초기 정렬 적용
@@ -158,7 +207,7 @@ app/api/
       └─ sortByDate() 실행
 ```
 
-### 포스트 상세 페이지
+### 포스트 상세 페이지 (/blog/[id])
 
 ```
 1. 빌드 시점
@@ -176,6 +225,8 @@ app/api/
    ├─ 정적 HTML + 변환된 마크다운 전송
    │
    └─ MDXRemote 하이드레이션
+      ├─ PostHeader 렌더링
+      ├─ PostThumbnail 렌더링 (있는 경우)
       └─ 마크다운 → React 컴포넌트
 
 3. 이미지/첨부파일 요청
@@ -192,13 +243,15 @@ app/api/
 
 ### 1. Server-Side Generation (SSG)
 
-**적용**: 홈 페이지, 포스트 상세 페이지
+**적용**: 홈 페이지, 블로그 목록, 포스트 상세 페이지
 
 ```tsx
 // 서버 컴포넌트 (기본)
 export default function HomePage() {
     const posts = getAllPostsMeta(); // 서버에서만 실행
-    return <HomePageClient posts={posts} />;
+    const projects = posts.filter(post => post.category === 'project');
+    const recentPosts = posts.slice(0, 4);
+    return <MainPage projects={projects} recentPosts={recentPosts} />;
 }
 ```
 
@@ -215,9 +268,13 @@ export default function HomePage() {
 ```tsx
 'use client'; // 클라이언트 컴포넌트
 
-export default function HomePageClient({ posts }) {
+export default function PostsClient({ posts }) {
     const { filteredPosts, ... } = usePostFilter(posts);
     // 브라우저에서 실행되는 인터랙티브 로직
+}
+
+export default function MainPage({ projects, recentPosts }) {
+    // 포트폴리오 메인 페이지 UI
 }
 ```
 
@@ -257,14 +314,24 @@ export function usePostFilter(posts: PostMeta[]) {
 **적용**: UI 컴포넌트 구성
 
 ```tsx
-<HomePageClient>
+// 블로그 페이지
+<PostsClient>
     <BlogHeader />
     <SearchToolbar />
     <CategoryFilter />
     <PostList>
         <PostCard />
     </PostList>
-</HomePageClient>
+</PostsClient>
+
+// 포트폴리오 메인
+<MainPage>
+    <HeroSection />
+    <IntroductionSection />
+    <ProfileSection />
+    <ProjectCard />
+    <RecentPostCard />
+</MainPage>
 ```
 
 **장점**:
@@ -279,22 +346,39 @@ export function usePostFilter(posts: PostMeta[]) {
 
 ```
 app/page.tsx (서버)
-  └─ lib/posts.ts
-     └─ types/post.ts
+  ├─ lib/posts.ts
+  │  └─ types/post.ts
+  └─ app/MainPage.tsx
 
-app/home-client.tsx (클라이언트)
+app/MainPage.tsx (클라이언트)
+  ├─ components/layout/
+  │  ├─ HeroSection
+  │  ├─ IntroductionSection
+  │  ├─ ProfileSection
+  │  ├─ SkillsSection
+  │  ├─ LinksSection
+  │  └─ ActivitySection
+  └─ components/features/
+     ├─ ProjectCard
+     └─ RecentPostCard
+
+app/blog/page.tsx (서버)
+  ├─ lib/posts.ts
+  └─ app/blog/PostsClient.tsx
+
+app/blog/PostsClient.tsx (클라이언트)
   ├─ hooks/usePostFilter.ts
-  ├─ components/BlogHeader.tsx
-  ├─ components/SearchToolbar.tsx
-  ├─ components/CategoryFilter.tsx
-  └─ components/PostList.tsx
-     └─ components/PostCard.tsx
+  ├─ components/ui/BlogHeader.tsx
+  ├─ components/features/SearchToolbar.tsx
+  ├─ components/features/CategoryFilter.tsx
+  └─ components/features/PostList.tsx
+     └─ components/features/PostCard.tsx
 
-app/posts/[id]/page.tsx (서버)
+app/blog/[id]/page.tsx (서버)
   ├─ lib/posts.ts
   ├─ lib/pathProcessor.ts
-  ├─ components/PostHeader.tsx
-  └─ components/PostThumbnail.tsx
+  ├─ components/features/PostHeader.tsx
+  └─ components/ui/PostThumbnail.tsx
 
 app/api/posts-media/[...path]/route.ts (API)
   └─ Node.js fs, path
@@ -304,6 +388,7 @@ app/api/posts-media/[...path]/route.ts (API)
 
 -   서버 컴포넌트 → 파일 시스템 직접 접근
 -   클라이언트 컴포넌트 → Props/Hooks/API만 사용
+-   features: 기능 중심, layout: 구조 중심, ui: 재사용 UI
 -   순환 의존성 없음
 
 ---
@@ -315,7 +400,8 @@ app/api/posts-media/[...path]/route.ts (API)
 **현재 적용된 페이지**:
 
 -   홈 페이지 (`/`)
--   모든 포스트 상세 페이지 (`/posts/[id]`)
+-   블로그 목록 페이지 (`/blog`)
+-   모든 포스트 상세 페이지 (`/blog/[id]`)
 
 **빌드 프로세스**:
 
@@ -421,85 +507,22 @@ if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
 
 ---
 
-## 🧪 테스트 전략 (추후 적용)
+## 📝 포스트 작성 가이드
 
-### 단위 테스트
+블로그에 새 포스트를 작성하려면 `posts/` 디렉토리 구조와 마크다운 파일 작성 양식을 따라야 합니다.
 
-```typescript
-// hooks/usePostFilter.test.ts
-describe('usePostFilter', () => {
-    test('카테고리 필터링', () => {
-        const posts = [{ category: 'dev' }, { category: 'life' }];
-        const result = filterByCategory(posts, 'dev');
-        expect(result).toHaveLength(1);
-    });
-});
-```
+### 디렉토리 구조
 
-### 통합 테스트
-
-```typescript
-// lib/posts.test.ts
-describe('posts', () => {
-    test('포스트 메타데이터 읽기', () => {
-        const posts = getAllPostsMeta();
-        expect(posts).toBeArray();
-    });
-});
-```
-
-### E2E 테스트
-
-```typescript
-// Playwright or Cypress
-test('포스트 검색', async ({ page }) => {
-    await page.goto('/');
-    await page.fill('input[type="search"]', '검색어');
-    expect(await page.locator('.post-card').count()).toBeGreaterThan(0);
-});
-```
-
----
-
-## 🔄 확장 가능성
-
-### 1. 다국어 지원
-
-```
-posts/
-├── ko/
-│   └── 2025-11/
-└── en/
-    └── 2025-11/
-```
-
-### 2. 댓글 시스템
-
-```tsx
-// 외부 서비스 연동
-import { Giscus } from '@giscus/react';
-
-<Giscus repo="owner/repo" repoId="..." />;
-```
-
-### 3. 분석 도구
-
-```tsx
-// app/layout.tsx
-import { GoogleAnalytics } from '@next/third-parties/google';
-
-<GoogleAnalytics gaId="GA_ID" />;
-```
-
-### 4. RSS 피드
-
-```typescript
-// app/rss.xml/route.ts
-export async function GET() {
-    const posts = getAllPostsMeta();
-    const rss = generateRSSFeed(posts);
-    return new Response(rss, {
-        headers: { 'Content-Type': 'application/xml' }
-    });
-}
+```posts/
+├── 2025-02/
+│   ├── sample-post/
+│   │   ├── index.md
+│   │   └── thumbnail.jpg
+│   └── another-post/
+│       ├── index.md
+│       └── screenshot.jpg
+├── 2025-03/
+│   └── new-post/
+│       └── index.md
+└── README.md
 ```

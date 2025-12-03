@@ -20,9 +20,10 @@ posts/
 ---
 title: 포스트 제목
 category: dev
+date: 2025-12-04
 summary: 메인 페이지에 표시될 요약 (2줄 이내 권장)
 tags: [tag1, tag2, tag3]
-thumbnailUrl: ./thumbnail.jpg
+thumbnailUrl: null
 ---
 
 # 본문 시작
@@ -41,13 +42,14 @@ thumbnailUrl: ./thumbnail.jpg
 
 ### Front Matter 필드
 
-| 필드           | 필수 | 설명                        |
-| -------------- | ---- | --------------------------- |
-| `title`        | ✅   | 포스트 제목                 |
-| `category`     | ✅   | 카테고리 (동적 생성됨)      |
-| `summary`      | ⚠️   | 목록에 표시될 요약문 (권장) |
-| `tags`         | ❌   | 검색용 태그 배열            |
-| `thumbnailUrl` | ❌   | 썸네일 이미지 경로          |
+| 필드           | 필수 | 설명                           |
+| -------------- | ---- | ------------------------------ |
+| `title`        | ✅   | 포스트 제목                    |
+| `category`     | ✅   | 카테고리 (동적 생성됨)         |
+| `date`         | ✅   | 작성일 (YYYY-MM-DD 형식)       |
+| `summary`      | ⚠️   | 목록에 표시될 요약문 (권장)    |
+| `tags`         | ❌   | 검색용 태그 배열               |
+| `thumbnailUrl` | ❌   | 썸네일 이미지 경로 (null 가능) |
 
 ---
 
@@ -55,7 +57,7 @@ thumbnailUrl: ./thumbnail.jpg
 
 ### 블로그 제목/설명 변경
 
-**파일**: `components/BlogHeader.tsx`
+**파일**: `components/ui/BlogHeader.tsx`
 
 ```tsx
 <h1 className="text-3xl font-bold text-gray-900">여기를 수정</h1>
@@ -75,7 +77,7 @@ thumbnailUrl: ./thumbnail.jpg
 
 ### 정렬 옵션 변경
 
-**파일**: `components/SearchToolbar.tsx`
+**파일**: `components/features/SearchToolbar.tsx`
 
 ```tsx
 <option value="latest">최신순</option>
@@ -91,7 +93,7 @@ thumbnailUrl: ./thumbnail.jpg
 
 카테고리는 자동으로 생성되지만, 표시 이름을 바꾸려면:
 
-**파일**: `components/CategoryFilter.tsx`
+**파일**: `components/features/CategoryFilter.tsx`
 
 ```tsx
 function getCategoryLabel(category: string): string {
@@ -105,10 +107,10 @@ function getCategoryLabel(category: string): string {
 
 ### 포스트 카드 레이아웃 변경
 
-**파일**: `components/PostCard.tsx`
+**파일**: `components/features/PostCard.tsx`
 
 -   썸네일 크기: `w-20 h-20` → 원하는 크기
--   그리드 레이아웃: `app/home-client.tsx`의 `grid-cols-1 md:grid-cols-2`
+-   그리드 레이아웃: `app/blog/PostsClient.tsx`의 `grid-cols-1 md:grid-cols-2`
 
 ### 검색 필드 추가
 
@@ -201,8 +203,10 @@ cat > "posts/$(date +%Y-%m)/$1/index.md" << EOF
 ---
 title: $2
 category: dev
+date: $(date +%Y-%m-%d)
 summary:
 tags: []
+thumbnailUrl: null
 ---
 
 # $2
@@ -216,7 +220,9 @@ EOF
 
 ```bash
 npm run dev
-# http://localhost:3000 에서 실시간 확인
+# http://localhost:3000 - 포트폴리오 메인
+# http://localhost:3000/blog - 블로그 목록
+# http://localhost:3000/blog/[post-id] - 포스트 상세
 ```
 
 ### 마크다운 에디터 추천
