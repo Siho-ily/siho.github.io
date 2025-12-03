@@ -42,7 +42,7 @@ export function SkillsSection() {
                         <SkillTag>react-router-dom</SkillTag>
                         <SkillTag>Tailwind CSS</SkillTag>
                         <SkillTag>Emotion-styled</SkillTag>
-                        <SkillTag>Framer-Motion</SkillTag>
+                        <SkillTag>Motion</SkillTag>
                         <SkillTag>Axios</SkillTag>
                     </div>
                 </div>

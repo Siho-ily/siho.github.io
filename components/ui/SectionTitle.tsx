@@ -11,8 +11,9 @@ type SectionTitleProps = {
 
 export function SectionTitle({ children, className = '' }: SectionTitleProps) {
     return (
-        <h2 className={`text-3xl font-bold text-gray-900 dark:text-gray-100 mb-8 ${className}`}>
+        <span
+            className={`inline-block mb-4 p-2 text-3xl font-bold  rounded-xl bg-white text-gray-900 dark:text-gray-100${className}`}>
             {children}
-        </h2>
+        </span>
     );
 }
